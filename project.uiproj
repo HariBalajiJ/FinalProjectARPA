@@ -1,0 +1,6 @@
+{
+  "Name": "BOLOGEE",
+  "ProjectType": "Process",
+  "Description": "cpu",
+  "MainFile": "Tests\\Main.xaml"
+}
