@@ -45,6 +45,15 @@
       <x:String>System.Management.Automation</x:String>
       <x:String>System.Dynamic</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -116,19 +125,27 @@
       <AssemblyReference>System.Diagnostics.PerformanceCounter</AssemblyReference>
       <AssemblyReference>System.Diagnostics.TextWriterTraceListener</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1068,1812" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="912,1809.5" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="452,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Processing Item: &quot; + in_TransactionItem.SpecificContent(&quot;Metric&quot;).ToString]" />
-    <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_TransactionItem.SpecificContent(&quot;Metric&quot;).ToString]" sap:VirtualizedContainerService.HintSize="452,1535.3333333333333" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="452,176" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Processing Item: &quot; + in_TransactionItem.SpecificContent(&quot;Metric&quot;).ToString]" />
+    <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_TransactionItem.SpecificContent(&quot;Metric&quot;).ToString]" sap:VirtualizedContainerService.HintSize="452,1533" sap2010:WorkflowViewState.IdRef="Switch`1_1">
       <Switch.Default>
-        <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="450,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="450,90.5" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -136,7 +153,7 @@
           </sap:WorkflowViewStateService.ViewState>
         </Sequence>
       </Switch.Default>
-      <Sequence x:Key="CPU" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_3">
+      <Sequence x:Key="CPU" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386" sap2010:WorkflowViewState.IdRef="Sequence_3">
         <Sequence.Variables>
           <Variable x:TypeArguments="sco:Collection(s:UInt16)" Name="str_CPU" />
         </Sequence.Variables>
@@ -145,7 +162,7 @@
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <ui:InvokePowerShell x:TypeArguments="s:UInt16" ContinueOnError="{x:Null}" CommandText="Import-Module CimCmdlets; (Get-CimInstance Win32_Processor).LoadPercentage" DisplayName="Invoke Power Shell" sap:VirtualizedContainerService.HintSize="416,112.66666666666667" sap2010:WorkflowViewState.IdRef="InvokePowerShell`1_4" IsScript="True" Output="[str_CPU]" PowerShellProcess="WindowsPowerShell32">
+        <ui:InvokePowerShell x:TypeArguments="s:UInt16" ContinueOnError="{x:Null}" CommandText="Import-Module CimCmdlets; (Get-CimInstance Win32_Processor).LoadPercentage" DisplayName="Invoke Power Shell" sap:VirtualizedContainerService.HintSize="416,112.5" sap2010:WorkflowViewState.IdRef="InvokePowerShell`1_4" IsScript="True" Output="[str_CPU]" PowerShellProcess="WindowsPowerShell32">
           <ui:InvokePowerShell.Parameters>
             <scg:Dictionary x:TypeArguments="x:String, InArgument" />
           </ui:InvokePowerShell.Parameters>
@@ -153,9 +170,9 @@
             <scg:Dictionary x:TypeArguments="x:String, Argument" />
           </ui:InvokePowerShell.PowerShellVariables>
         </ui:InvokePowerShell>
-        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CPU Load&quot;, str_CPU(0).ToString + &quot;%&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,214" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CPU Load&quot;, str_CPU(0).ToString + &quot;%&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,213.5" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
       </Sequence>
-      <Sequence x:Key="RAM" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <Sequence x:Key="RAM" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386" sap2010:WorkflowViewState.IdRef="Sequence_4">
         <Sequence.Variables>
           <Variable x:TypeArguments="sco:Collection(x:Double)" Name="str_RAM" />
         </Sequence.Variables>
@@ -172,9 +189,9 @@
             <scg:Dictionary x:TypeArguments="x:String, Argument" />
           </ui:InvokePowerShell.PowerShellVariables>
         </ui:InvokePowerShell>
-        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Free RAM&quot;, str_RAM(0).ToString + &quot; GB&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,214" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Free RAM&quot;, str_RAM(0).ToString + &quot; GB&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,213.5" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
       </Sequence>
-      <Sequence x:Key="Disk" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <Sequence x:Key="Disk" DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,386" sap2010:WorkflowViewState.IdRef="Sequence_5">
         <Sequence.Variables>
           <Variable x:TypeArguments="sco:Collection(x:Decimal)" Name="str_DISK" />
         </Sequence.Variables>
@@ -183,7 +200,7 @@
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <ui:InvokePowerShell x:TypeArguments="x:Decimal" ContinueOnError="{x:Null}" CommandText="[math]::Round((Get-PSDrive C).Free / 1GB, 2)" DisplayName="Invoke Power Shell" sap:VirtualizedContainerService.HintSize="416,112.66666666666667" sap2010:WorkflowViewState.IdRef="InvokePowerShell`1_11" IsScript="True" Output="[str_DISK]" PowerShellProcess="PowerShellCore">
+        <ui:InvokePowerShell x:TypeArguments="x:Decimal" ContinueOnError="{x:Null}" CommandText="[math]::Round((Get-PSDrive C).Free / 1GB, 2)" DisplayName="Invoke Power Shell" sap:VirtualizedContainerService.HintSize="416,112.5" sap2010:WorkflowViewState.IdRef="InvokePowerShell`1_11" IsScript="True" Output="[str_DISK]" PowerShellProcess="PowerShellCore">
           <ui:InvokePowerShell.Parameters>
             <scg:Dictionary x:TypeArguments="x:String, InArgument" />
           </ui:InvokePowerShell.Parameters>
@@ -191,7 +208,7 @@
             <scg:Dictionary x:TypeArguments="x:String, Argument" />
           </ui:InvokePowerShell.PowerShellVariables>
         </ui:InvokePowerShell>
-        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Free Disk (D)&quot;, str_DISK(0).ToString + &quot; GB&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,214" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
+        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;Free Disk (D)&quot;, str_DISK(0).ToString + &quot; GB&quot;, Now.ToString}]" DataTable="[io_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,213.5" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
       </Sequence>
     </Switch>
   </Sequence>
